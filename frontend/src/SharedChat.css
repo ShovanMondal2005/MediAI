@@ -1,0 +1,276 @@
+
+/* =====================================================
+   SHARED CHAT WORKSPACE
+===================================================== */
+
+.shared-chat-shell {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   WELCOME SECTION
+===================================================== */
+
+.shared-chat-shell .welcome-section {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.shared-chat-shell .conversation-heading {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   MESSAGES: ONLY THIS SECTION SCROLLS
+===================================================== */
+
+.shared-chat-shell .conversation-messages {
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 12px 6px 20px;
+  box-sizing: border-box;
+}
+
+.shared-chat-shell .message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.shared-chat-shell .message-avatar {
+  flex-shrink: 0;
+}
+
+.shared-chat-shell .message-body {
+  min-width: 0;
+  max-width: min(85%, 850px);
+}
+
+.shared-chat-shell .message-content {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* =====================================================
+   SCANNER ANIMATION
+===================================================== */
+
+.shared-chat-shell .scanner-section {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.shared-chat-shell .scanner {
+  position: relative;
+  overflow: hidden;
+}
+
+.shared-chat-shell .scanner-lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.shared-chat-shell .scan-beam {
+  pointer-events: none;
+}
+
+/* =====================================================
+   CHAT INPUT: STAYS AT BOTTOM
+===================================================== */
+
+.shared-chat-shell .chat-input-container {
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 5;
+  box-sizing: border-box;
+  padding-top: 10px;
+  padding-bottom: 8px;
+}
+
+.shared-chat-shell .chat-input-box {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.shared-chat-shell .chat-input-box textarea {
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.shared-chat-shell .chat-input-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.shared-chat-shell .chat-input-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shared-chat-shell .hidden-file-input {
+  display: none;
+}
+
+.shared-chat-shell .input-hint {
+  margin-left: auto;
+}
+
+.shared-chat-shell .send-question-button {
+  flex-shrink: 0;
+}
+
+.shared-chat-shell .pasted-image-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+}
+
+.shared-chat-shell .pasted-image-preview img {
+  display: block;
+  max-width: 180px;
+  max-height: 140px;
+}
+
+.shared-chat-shell .chat-input-status {
+  overflow-wrap: anywhere;
+}
+
+.shared-chat-shell .chat-footer-note {
+  margin-bottom: 0;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 768px) {
+
+  .shared-chat-shell {
+    min-height: 0;
+  }
+
+  .shared-chat-shell .message-body {
+    max-width: 90%;
+  }
+
+  .shared-chat-shell .chat-input-container {
+    padding-top: 8px;
+    padding-bottom: 6px;
+  }
+
+  .shared-chat-shell .chat-input-footer {
+    gap: 8px;
+  }
+
+  .shared-chat-shell .input-hint {
+    display: none;
+  }
+
+  .shared-chat-shell .chat-input-tools {
+    flex-wrap: wrap;
+  }
+}
+.attached-files-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.attached-file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color, #888);
+  border-radius: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.attached-file-item button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+}
+.message-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.message-attachment-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color, #888);
+    border-radius: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    background: var(--attachment-bg, rgba(128, 128, 128, 0.10));
+}
+
+.scanner-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.scanner-heading > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.scanner-percentage {
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.scanner-progress-track {
+    width: 100%;
+    height: 7px;
+    margin: 14px 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(128, 128, 128, 0.2);
+}
+
+.scanner-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #6478ff, #23c9a9);
+    transition: width 0.4s ease;
+}

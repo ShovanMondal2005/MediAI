@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Local/runtime data
+*.db
+*.sqlite
+*.sqlite3
+chroma_db/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# IDEs and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

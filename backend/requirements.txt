@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pypdf
+langchain-community
+langchain-text-splitters
+langchain-ollama
+pwdlib[argon2]
+python-jose[cryptography]
